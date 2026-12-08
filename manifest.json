@@ -80,7 +80,6 @@
       {
         "name": "set",
         "label": "Set alarm",
-        "page": true,
         "args": [
           {
             "name": "slot",
@@ -103,7 +102,6 @@
       {
         "name": "enable",
         "label": "enable alarm",
-        "page": true,
         "args": [
           {
             "name": "slot",
@@ -114,7 +112,6 @@
       {
         "name": "disable",
         "label": "disable alarm",
-        "page": true,
         "args": [
           {
             "name": "slot",
@@ -125,7 +122,6 @@
       {
         "name": "remove",
         "label": "remove alarm",
-        "page": true,
         "args": [
           {
             "name": "slot",
