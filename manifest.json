@@ -14,7 +14,8 @@
     "audio.music": 1,
     "ha.entities": 1,
     "ha.actions": 1,
-    "button": 1
+    "button": 1,
+    "audio.volume": 1
   },
   "capabilities": {
     "storage": 32,
@@ -94,6 +95,14 @@
           {
             "name": "snooze",
             "type": "int"
+          },
+          {
+            "name": "volume",
+            "type": "int"
+          },
+          {
+            "name": "sound",
+            "type": "int"
           }
         ]
       },
@@ -123,6 +132,14 @@
           },
           {
             "name": "snooze",
+            "type": "int"
+          },
+          {
+            "name": "volume",
+            "type": "int"
+          },
+          {
+            "name": "sound",
             "type": "int"
           }
         ]
@@ -182,6 +199,7 @@
           }
         ]
       }
-    ]
+    ],
+    "audio.volume": true
   }
 }
