@@ -7,8 +7,8 @@ build/zones.h: tools/zones.py FORCE
 	mkdir -p build
 	python3 $< $(ZONES) > $@.tmp
 	cmp -s $@.tmp $@ && rm $@.tmp || mv $@.tmp $@
-build/plugin: src/alarms.c src/schedule.h build/zones.h
-	$(ZIG) cc -target arm-linux-musleabi -O2 -static -Wall -Wextra -Wl,-z,noexecstack -Ibuild -I$(HASSMIC)/sdk src/alarms.c $(HASSMIC)/sdk/hmplugin.c -lm -o $@
+build/plugin: Makefile src/alarms.c src/schedule.h build/zones.h
+	$(ZIG) cc -target arm-linux-musleabi -Os -static -s -Wall -Wextra -Wl,-z,noexecstack -Ibuild -I$(HASSMIC)/sdk src/alarms.c $(HASSMIC)/sdk/hmplugin.c -lm -o $@
 test:
 	mkdir -p build
 	cc -Wall -Wextra -Werror tests/schedule.c -o build/test-schedule
