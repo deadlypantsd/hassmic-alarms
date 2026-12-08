@@ -50,6 +50,24 @@
         "kind": "text_sensor",
         "label": "Active alarm",
         "page": true
+      },
+      {
+        "name": "next",
+        "kind": "text_sensor",
+        "label": "Next alarm",
+        "page": true
+      },
+      {
+        "name": "next_name",
+        "kind": "text_sensor",
+        "label": "Next alarm name",
+        "page": true
+      },
+      {
+        "name": "details",
+        "kind": "text_sensor",
+        "label": "Selected alarm",
+        "page": true
       }
     ],
     "ha.actions": [
@@ -153,6 +171,16 @@
         "name": "snooze",
         "label": "snooze",
         "page": true
+      },
+      {
+        "name": "inspect",
+        "label": "Inspect alarm by list position",
+        "args": [
+          {
+            "name": "position",
+            "type": "int"
+          }
+        ]
       }
     ]
   }
