@@ -1,8 +1,8 @@
 {
   "id": "alarms",
   "name": "Local alarms",
-  "version": 3,
-  "version_name": "0.2.1",
+  "version": 4,
+  "version_name": "0.2.2",
   "author": "deadlypantsd",
   "description": "Local weekday alarms",
   "license": "MIT",
@@ -74,13 +74,8 @@
     ],
     "ha.actions": [
       {
-        "name": "create",
-        "label": "Create alarm from settings",
-        "page": true
-      },
-      {
         "name": "update",
-        "label": "Update selected alarm",
+        "label": "Save alarm (ID 0 creates new)",
         "page": true
       },
       {
@@ -90,12 +85,12 @@
       },
       {
         "name": "toggle",
-        "label": "Enable or disable selected alarm",
+        "label": "Toggle alarm enabled",
         "page": true
       },
       {
         "name": "inspect",
-        "label": "Inspect selected alarm",
+        "label": "Show selected alarm",
         "page": true
       },
       {
@@ -119,6 +114,14 @@
   },
   "settings": [
     {
+      "name": "alarm_id",
+      "label": "Alarm ID (0 = new)",
+      "type": "int",
+      "min": 0,
+      "max": 2147483646,
+      "default": 0
+    },
+    {
       "name": "alarm_name",
       "label": "Alarm name",
       "type": "text",
@@ -129,14 +132,6 @@
       "label": "Sound file ID",
       "type": "text",
       "default": "echo_alarm"
-    },
-    {
-      "name": "alarm_id",
-      "label": "Existing alarm ID",
-      "type": "int",
-      "min": 1,
-      "max": 2147483646,
-      "default": 1
     },
     {
       "name": "hour",
@@ -156,7 +151,7 @@
     },
     {
       "name": "days",
-      "label": "Weekday mask (Sun=1, Sat=64)",
+      "label": "Repeat mask (127 daily, 62 weekdays, 65 weekends)",
       "type": "int",
       "min": 1,
       "max": 127,
