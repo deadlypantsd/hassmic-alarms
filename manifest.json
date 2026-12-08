@@ -1,0 +1,153 @@
+{
+  "id": "alarms",
+  "name": "Local alarms",
+  "version": 1,
+  "version_name": "0.1.0",
+  "author": "deadlypantsd",
+  "description": "Local weekday alarms",
+  "license": "MIT",
+  "memory_mb": 16,
+  "threads": 1,
+  "requires": {
+    "core": 1,
+    "storage": 1,
+    "audio.music": 1,
+    "ha.entities": 1,
+    "ha.actions": 1,
+    "button": 1
+  },
+  "capabilities": {
+    "storage": 4,
+    "audio.music": true,
+    "button": true,
+    "ha.entities": [
+      {
+        "name": "status",
+        "kind": "text_sensor",
+        "label": "Alarm status",
+        "page": true
+      },
+      {
+        "name": "alarm1",
+        "kind": "text_sensor",
+        "label": "Alarm 1",
+        "page": true
+      },
+      {
+        "name": "alarm2",
+        "kind": "text_sensor",
+        "label": "Alarm 2",
+        "page": true
+      },
+      {
+        "name": "alarm3",
+        "kind": "text_sensor",
+        "label": "Alarm 3",
+        "page": true
+      },
+      {
+        "name": "alarm4",
+        "kind": "text_sensor",
+        "label": "Alarm 4",
+        "page": true
+      },
+      {
+        "name": "alarm5",
+        "kind": "text_sensor",
+        "label": "Alarm 5",
+        "page": true
+      },
+      {
+        "name": "alarm6",
+        "kind": "text_sensor",
+        "label": "Alarm 6",
+        "page": true
+      },
+      {
+        "name": "alarm7",
+        "kind": "text_sensor",
+        "label": "Alarm 7",
+        "page": true
+      },
+      {
+        "name": "alarm8",
+        "kind": "text_sensor",
+        "label": "Alarm 8",
+        "page": true
+      }
+    ],
+    "ha.actions": [
+      {
+        "name": "set",
+        "label": "Set alarm",
+        "page": true,
+        "args": [
+          {
+            "name": "slot",
+            "type": "int"
+          },
+          {
+            "name": "hour",
+            "type": "int"
+          },
+          {
+            "name": "minute",
+            "type": "int"
+          },
+          {
+            "name": "days",
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "name": "enable",
+        "label": "enable alarm",
+        "page": true,
+        "args": [
+          {
+            "name": "slot",
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "name": "disable",
+        "label": "disable alarm",
+        "page": true,
+        "args": [
+          {
+            "name": "slot",
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "name": "remove",
+        "label": "remove alarm",
+        "page": true,
+        "args": [
+          {
+            "name": "slot",
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "name": "test",
+        "label": "test",
+        "page": true
+      },
+      {
+        "name": "dismiss",
+        "label": "dismiss",
+        "page": true
+      },
+      {
+        "name": "snooze",
+        "label": "snooze",
+        "page": true
+      }
+    ]
+  }
+}
