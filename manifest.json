@@ -15,7 +15,8 @@
     "ha.entities": 1,
     "ha.actions": 1,
     "button": 1,
-    "audio.volume": 1
+    "audio.volume": 1,
+    "files": 1
   },
   "capabilities": {
     "storage": 32,
@@ -74,132 +75,123 @@
     "ha.actions": [
       {
         "name": "create",
-        "label": "Create alarm",
-        "args": [
-          {
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "name": "hour",
-            "type": "int"
-          },
-          {
-            "name": "minute",
-            "type": "int"
-          },
-          {
-            "name": "days",
-            "type": "int"
-          },
-          {
-            "name": "snooze",
-            "type": "int"
-          },
-          {
-            "name": "volume",
-            "type": "int"
-          },
-          {
-            "name": "sound",
-            "type": "int"
-          }
-        ]
+        "label": "Create alarm from settings",
+        "page": true
       },
       {
         "name": "update",
-        "label": "Update alarm",
-        "args": [
-          {
-            "name": "id",
-            "type": "int"
-          },
-          {
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "name": "hour",
-            "type": "int"
-          },
-          {
-            "name": "minute",
-            "type": "int"
-          },
-          {
-            "name": "days",
-            "type": "int"
-          },
-          {
-            "name": "snooze",
-            "type": "int"
-          },
-          {
-            "name": "volume",
-            "type": "int"
-          },
-          {
-            "name": "sound",
-            "type": "int"
-          }
-        ]
-      },
-      {
-        "name": "enable",
-        "label": "enable alarm",
-        "args": [
-          {
-            "name": "id",
-            "type": "int"
-          }
-        ]
-      },
-      {
-        "name": "disable",
-        "label": "disable alarm",
-        "args": [
-          {
-            "name": "id",
-            "type": "int"
-          }
-        ]
+        "label": "Update selected alarm",
+        "page": true
       },
       {
         "name": "remove",
-        "label": "remove alarm",
-        "args": [
-          {
-            "name": "id",
-            "type": "int"
-          }
-        ]
-      },
-      {
-        "name": "test",
-        "label": "test",
+        "label": "Delete selected alarm",
         "page": true
       },
       {
-        "name": "dismiss",
-        "label": "dismiss",
-        "page": true
-      },
-      {
-        "name": "snooze",
-        "label": "snooze",
+        "name": "toggle",
+        "label": "Enable or disable selected alarm",
         "page": true
       },
       {
         "name": "inspect",
-        "label": "Inspect alarm by list position",
-        "args": [
-          {
-            "name": "position",
-            "type": "int"
-          }
-        ]
+        "label": "Inspect selected alarm",
+        "page": true
+      },
+      {
+        "name": "test",
+        "label": "Preview selected sound",
+        "page": true
+      },
+      {
+        "name": "dismiss",
+        "label": "Dismiss",
+        "page": true
+      },
+      {
+        "name": "snooze",
+        "label": "Snooze",
+        "page": true
       }
     ],
-    "audio.volume": true
-  }
+    "audio.volume": true,
+    "files": 32
+  },
+  "settings": [
+    {
+      "name": "alarm_name",
+      "label": "Alarm name",
+      "type": "text",
+      "default": "Alarm"
+    },
+    {
+      "name": "sound_id",
+      "label": "Sound file ID",
+      "type": "text",
+      "default": "echo_alarm"
+    },
+    {
+      "name": "alarm_id",
+      "label": "Existing alarm ID",
+      "type": "int",
+      "min": 1,
+      "max": 2147483646,
+      "default": 1
+    },
+    {
+      "name": "hour",
+      "label": "Hour (24-hour)",
+      "type": "int",
+      "min": 0,
+      "max": 23,
+      "default": 7
+    },
+    {
+      "name": "minute",
+      "label": "Minute",
+      "type": "int",
+      "min": 0,
+      "max": 59,
+      "default": 0
+    },
+    {
+      "name": "days",
+      "label": "Weekday mask (Sun=1, Sat=64)",
+      "type": "int",
+      "min": 1,
+      "max": 127,
+      "default": 127
+    },
+    {
+      "name": "snooze_minutes",
+      "label": "Snooze minutes",
+      "type": "int",
+      "min": 1,
+      "max": 30,
+      "default": 9
+    },
+    {
+      "name": "alarm_volume",
+      "label": "Volume (0 = unchanged)",
+      "type": "int",
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "name": "sounds",
+      "label": "Alarm sound library (16 kHz mono PCM)",
+      "type": "files",
+      "item": {
+        "files": [
+          {
+            "suffix": ".pcm",
+            "max_kb": 2048
+          }
+        ],
+        "by": "stem"
+      },
+      "max_items": 16
+    }
+  ]
 }
